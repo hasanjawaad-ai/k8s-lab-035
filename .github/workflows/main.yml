@@ -1,0 +1,32 @@
+name: Kubernetes Lab CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f dockerfile
+          test -d k8s
+
+      - name: Validate Kubernetes YAML
+        run: |
+          for file in k8s/*.yaml k8s/*.yml; do
+            if [ -f "$file" ]; then
+              echo "Checking $file"
+              python -c "import yaml,sys; yaml.safe_load_all(open(sys.argv[1]))" "$file"
+            fi
+          done
