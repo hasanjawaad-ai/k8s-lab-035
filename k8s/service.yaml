@@ -1,0 +1,13 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: web035-service
+spec:
+  type: NodePort
+  selector:
+    app: web035
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
